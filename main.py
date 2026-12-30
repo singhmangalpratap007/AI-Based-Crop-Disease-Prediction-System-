@@ -44,17 +44,17 @@ async def lifespan(app: FastAPI):
             with open(classes_path, "r", encoding="utf-8") as f:
                 disease_classes = json.load(f)
 
-            print(f"✓ Disease model loaded — {len(disease_classes)} classes")
+            print(f"Disease model loaded - {len(disease_classes)} classes")
         except Exception as exc:
-            print(f"⚠ Disease model failed to load: {exc}")
+            print(f"Disease model failed to load: {exc}")
     else:
         print(
-            "⚠ Disease model not found. "
+            "Disease model not found. "
             "Run train_disease_model.py in Google Colab first."
         )
 
     yield
-    print("Shutting down …")
+    print("Shutting down...")
 
 
 # ── App ───────────────────────────────────────────────────────────────────────
